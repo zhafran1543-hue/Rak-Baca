@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="RakBaca membantu kamu menyusun bacaan ke tiga rak, mencatat progres halaman, dan melanjutkan bacaan terakhir dalam satu klik." />
+  <title>RakBaca &middot; Perpustakaan pribadi yang rapi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a96c43'/%3E%3Cpath d='M8 9h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H8z' fill='%23fff8ec'/%3E%3Cpath d='M24 9h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z' fill='%23f0dfc9'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css?v=25" />
+  <link rel="stylesheet" href="css/landing.css?v=1" />
+</head>
+<body class="lp-body">
+  <header class="lp-header" id="lpHeader">
+    <div class="lp-container lp-header-inner">
+      <a class="lp-brand brand" href="/" aria-label="Beranda RakBaca">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z" />
+            <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>RakBaca</strong>
+          <small>Perpustakaan pribadi</small>
+        </span>
+      </a>
+
+      <button class="lp-nav-toggle" id="lpNavToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="lpNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="lp-nav" id="lpNav" aria-label="Navigasi halaman">
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#rak">Tampilan</a>
+        <a href="#faq">FAQ</a>
+        <div class="lp-nav-actions">
+          <a class="btn btn-ghost" href="login.html">Masuk</a>
+          <a class="btn btn-primary" href="login.html?mode=daftar">Mulai Gratis</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="lp-hero">
+      <div class="lp-container lp-hero-grid">
+        <div class="lp-hero-copy">
+          <p class="eyebrow">Perpustakaan pribadi dalam genggaman</p>
+          <h1>Setiap buku punya raknya. Setiap halaman tercatat.</h1>
+          <p class="lp-lead">
+            RakBaca menyusun bacaanmu ke tiga rak rapi, mencatat progres halaman secara otomatis,
+            dan mengantar kamu kembali ke bacaan terakhir dalam satu klik.
+          </p>
+          <div class="lp-hero-actions">
+            <a class="btn btn-primary lp-btn-lg" href="login.html?mode=daftar">
+              Mulai gratis
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a class="btn btn-ghost lp-btn-lg" href="#fitur">Lihat fitur</a>
+          </div>
+          <p class="lp-hero-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 13 4 4L19 7" />
+            </svg>
+            Gratis, tanpa kartu kredit, siap dipakai dalam hitungan detik.
+          </p>
+        </div>
+
+        <div class="lp-hero-visual" aria-hidden="true">
+          <div class="lp-shelf-card">
+            <div class="lp-shelf-head">
+              <span class="lp-shelf-title">Rak saya</span>
+              <span class="lp-shelf-chip">3 buku dibaca</span>
+            </div>
+
+            <div class="lp-shelf-row">
+              <div class="lp-shelf-label">
+                <span>Sedang Dibaca</span>
+                <small>2 buku</small>
+              </div>
+              <div class="lp-shelf-books">
+                <figure class="lp-mini-book">
+                  <img src="covers/atomic-habits.jpg" alt="" loading="lazy" />
+                  <figcaption>
+                    <span class="lp-progress"><i style="width: 68%"></i></span>
+                    <small>68%</small>
+                  </figcaption>
+                </figure>
+                <figure class="lp-mini-book">
+                  <img src="covers/bumi-manusia.jpg" alt="" loading="lazy" />
+                  <figcaption>
+                    <span class="lp-progress"><i style="width: 32%"></i></span>
+                    <small>32%</small>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="lp-shelf-row">
+              <div class="lp-shelf-label">
+                <span>Berikutnya</span>
+                <small>3 buku</small>
+              </div>
+              <div class="lp-shelf-books lp-shelf-books-compact">
+                <img class="lp-mini-cover" src="covers/sapiens.jpg" alt="" loading="lazy" />
+                <img class="lp-mini-cover" src="covers/pulang.jpg" alt="" loading="lazy" />
+                <img class="lp-mini-cover" src="covers/dune.jpg" alt="" loading="lazy" />
+              </div>
+            </div>
+
+            <div class="lp-shelf-row">
+              <div class="lp-shelf-label">
+                <span>Selesai</span>
+                <small>5 buku</small>
+              </div>
+              <div class="lp-shelf-books lp-shelf-books-compact">
+                <img class="lp-mini-cover" src="covers/laskar-pelangi.jpg" alt="" loading="lazy" />
+                <img class="lp-mini-cover" src="covers/filosofi-teras.jpg" alt="" loading="lazy" />
+                <img class="lp-mini-cover" src="covers/the-hobbit.jpg" alt="" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lp-continue-card">
+            <img src="covers/atomic-habits.jpg" alt="" loading="lazy" />
+            <div>
+              <small>Lanjut membaca</small>
+              <strong>Atomic Habits</strong>
+              <span class="lp-progress"><i style="width: 68%"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-stats" aria-label="Ringkasan">
+      <div class="lp-container lp-stats-grid">
+        <div class="lp-stat">
+          <strong>3 rak</strong>
+          <span>Sedang Dibaca, Berikutnya, Selesai</span>
+        </div>
+        <div class="lp-stat">
+          <strong>1 klik</strong>
+          <span>Lanjut ke bacaan terakhir</span>
+        </div>
+        <div class="lp-stat">
+          <strong>Otomatis</strong>
+          <span>Progres halaman dihitung untukmu</span>
+        </div>
+        <div class="lp-stat">
+          <strong>Gratis</strong>
+          <span>Tanpa biaya, tanpa iklan</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section" id="fitur">
+      <div class="lp-container">
+        <header class="lp-section-head reveal">
+          <p class="eyebrow">Fitur</p>
+          <h2>Semua yang kamu butuh untuk membaca lebih teratur</h2>
+          <p>Dirancang untuk pembaca santai, mahasiswa, dan kolektor buku yang ingin koleksinya tetap rapi.</p>
+        </header>
+
+        <div class="lp-features">
+          <article class="lp-feature reveal">
+            <span class="lp-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 4h4v16H5z" /><path d="M11 4h4v16h-4z" /><path d="m17 5 3 .8-3.2 14-3-.8z" />
+              </svg>
+            </span>
+            <h3>Tiga rak rapi</h3>
+            <p>Kelompokkan buku ke Sedang Dibaca, Berikutnya, dan Selesai. Pindahkan antar rak kapan saja.</p>
+          </article>
+
+          <article class="lp-feature reveal">
+            <span class="lp-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+              </svg>
+            </span>
+            <h3>Progres otomatis</h3>
+            <p>Cukup masukkan halaman terbaca. Persentase dan bar progres langsung diperbarui.</p>
+          </article>
+
+          <article class="lp-feature reveal">
+            <span class="lp-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" />
+              </svg>
+            </span>
+            <h3>Pencarian cepat</h3>
+            <p>Temukan buku di katalog maupun di koleksi pribadimu hanya dengan mengetik judulnya.</p>
+          </article>
+
+          <article class="lp-feature reveal">
+            <span class="lp-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z" />
+                <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z" />
+              </svg>
+            </span>
+            <h3>Lanjut membaca</h3>
+            <p>Kartu bacaan terakhir selalu siap di samping. Kembali ke halaman terakhir tanpa mencari.</p>
+          </article>
+
+          <article class="lp-feature reveal">
+            <span class="lp-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="9" />
+              </svg>
+            </span>
+            <h3>Statistik harian</h3>
+            <p>Lihat berapa halaman yang kamu baca setiap hari dan jaga ritme membaca tetap konsisten.</p>
+          </article>
+
+          <article class="lp-feature reveal">
+            <span class="lp-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h10" />
+              </svg>
+            </span>
+            <h3>Kategori buku</h3>
+            <p>Jelajahi koleksi berdasarkan Fiksi, Non-Fiksi, dan Ilmiah sesuai selera bacamu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-section-alt" id="cara-kerja">
+      <div class="lp-container">
+        <header class="lp-section-head reveal">
+          <p class="eyebrow">Cara kerja</p>
+          <h2>Mulai dalam tiga langkah sederhana</h2>
+          <p>Tidak perlu pengaturan rumit. Buat akun, susun rak, lalu mulai membaca.</p>
+        </header>
+
+        <ol class="lp-steps">
+          <li class="lp-step reveal">
+            <span class="lp-step-number">01</span>
+            <h3>Buat akun</h3>
+            <p>Daftar dengan email dan kata sandi. Perpustakaan pribadimu langsung siap.</p>
+          </li>
+          <li class="lp-step reveal">
+            <span class="lp-step-number">02</span>
+            <h3>Susun rak</h3>
+            <p>Tambahkan buku dari katalog dan letakkan di rak yang sesuai dengan rencana bacamu.</p>
+          </li>
+          <li class="lp-step reveal">
+            <span class="lp-step-number">03</span>
+            <h3>Catat progres</h3>
+            <p>Perbarui halaman terbaca setiap hari. Rak Selesai terisi otomatis saat buku tuntas.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="lp-section" id="rak">
+      <div class="lp-container lp-showcase">
+        <div class="lp-showcase-copy reveal">
+          <p class="eyebrow">Tampilan</p>
+          <h2>Rak yang mengikuti ritme bacamu</h2>
+          <p>
+            Lihat ketiga rak sekaligus dalam satu halaman. Bar progres di bawah sampul membuat
+            posisi bacaanmu selalu jelas, sementara kartu Lanjut membaca menghemat waktu.
+          </p>
+          <ul class="lp-check-list">
+            <li>Tab Rak dan Semua Buku untuk menelusuri koleksi.</li>
+            <li>Tautan Lihat semua untuk membuka satu rak secara lengkap.</li>
+            <li>Pencarian langsung menyaring buku di koleksimu.</li>
+            <li>Tampilan tetap nyaman dibaca di layar ponsel.</li>
+          </ul>
+          <a class="btn btn-primary" href="login.html?mode=daftar">Coba sekarang</a>
+        </div>
+
+        <div class="lp-showcase-visual reveal" aria-hidden="true">
+          <div class="lp-window">
+            <div class="lp-window-bar">
+              <span></span><span></span><span></span>
+              <em>rakbaca</em>
+            </div>
+            <div class="lp-window-body">
+              <aside class="lp-window-side">
+                <strong>RakBaca</strong>
+                <span class="lp-window-nav is-active">Beranda</span>
+                <span class="lp-window-nav">Perpustakaan Saya</span>
+                <span class="lp-window-nav">Statistik</span>
+                <span class="lp-window-nav">Kategori</span>
+              </aside>
+              <div class="lp-window-main">
+                <div class="lp-window-top">
+                  <strong>Perpustakaan Saya</strong>
+                  <span class="lp-window-search">Cari di Perpustakaan Saya</span>
+                </div>
+                <div class="lp-window-shelf">
+                  <div class="lp-window-shelf-head">
+                    <span>Sedang Dibaca</span>
+                    <small>Lihat semua</small>
+                  </div>
+                  <div class="lp-window-books">
+                    <figure>
+                      <img src="covers/atomic-habits.jpg" alt="" loading="lazy" />
+                      <span class="lp-progress"><i style="width: 68%"></i></span>
+                    </figure>
+                    <figure>
+                      <img src="covers/bumi-manusia.jpg" alt="" loading="lazy" />
+                      <span class="lp-progress"><i style="width: 32%"></i></span>
+                    </figure>
+                    <figure>
+                      <img src="covers/deep-work.jpg" alt="" loading="lazy" />
+                      <span class="lp-progress"><i style="width: 12%"></i></span>
+                    </figure>
+                  </div>
+                </div>
+                <div class="lp-window-shelf">
+                  <div class="lp-window-shelf-head">
+                    <span>Berikutnya</span>
+                    <small>Lihat semua</small>
+                  </div>
+                  <div class="lp-window-books lp-window-books-compact">
+                    <img src="covers/sapiens.jpg" alt="" loading="lazy" />
+                    <img src="covers/pulang.jpg" alt="" loading="lazy" />
+                    <img src="covers/dune.jpg" alt="" loading="lazy" />
+                    <img src="covers/the-hobbit.jpg" alt="" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-section-alt" id="faq">
+      <div class="lp-container lp-faq-grid">
+        <header class="lp-section-head lp-faq-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2>Pertanyaan yang sering diajukan</h2>
+          <p>Belum menemukan jawabanmu? Mulai saja dulu, pertanyaan biasanya terjawab sambil mencoba.</p>
+        </header>
+
+        <div class="lp-faq reveal">
+          <details open>
+            <summary>Apakah RakBaca gratis?</summary>
+            <p>Ya. Semua fitur inti, termasuk tiga rak, progres halaman, pencarian, dan statistik, bisa dipakai tanpa biaya.</p>
+          </details>
+          <details>
+            <summary>Bagaimana progres membaca dihitung?</summary>
+            <p>Progres dihitung dari halaman terbaca dibagi total halaman buku, lalu ditampilkan sebagai persentase pada bar di bawah sampul.</p>
+          </details>
+          <details>
+            <summary>Apakah buku otomatis pindah ke rak Selesai?</summary>
+            <p>Betul. Saat halaman terbaca mencapai total halaman, buku otomatis berpindah ke rak Selesai.</p>
+          </details>
+          <details>
+            <summary>Bisakah saya mencari buku tertentu?</summary>
+            <p>Bisa. Gunakan kolom pencarian untuk menyaring koleksi pribadi, atau telusuri katalog berdasarkan kategori.</p>
+          </details>
+          <details>
+            <summary>Apakah data saya aman?</summary>
+            <p>Akun dilindungi email dan kata sandi. Data bacaan disimpan di server aplikasi dan hanya bisa diakses lewat sesi akunmu.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-cta">
+      <div class="lp-container lp-cta-inner reveal">
+        <div>
+          <h2>Siap menata rak bacaanmu?</h2>
+          <p>Buat perpustakaan pribadi dalam hitungan detik. Gratis, rapi, dan selalu siap.</p>
+        </div>
+        <div class="lp-cta-actions">
+          <a class="btn btn-primary lp-btn-lg" href="login.html?mode=daftar">Mulai gratis</a>
+          <a class="btn btn-ghost lp-btn-lg" href="login.html">Sudah punya akun</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-container lp-footer-inner">
+      <div class="lp-footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z" />
+            <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z" />
+          </svg>
+        </span>
+        <div>
+          <strong>RakBaca</strong>
+          <p>Perpustakaan pribadi untuk pembaca yang suka rapi.</p>
+        </div>
+      </div>
+      <nav class="lp-footer-nav" aria-label="Tautan footer">
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#rak">Tampilan</a>
+        <a href="#faq">FAQ</a>
+        <a href="login.html">Masuk</a>
+      </nav>
+      <p class="lp-footer-note">&copy; 2026 RakBaca. Dibuat untuk Tugas Akhir Pemrograman Lanjut.</p>
+    </div>
+  </footer>
+
+  <script src="js/landing.js?v=1"></script>
+</body>
+</html>
