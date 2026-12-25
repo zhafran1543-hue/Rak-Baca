@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="RakBaca, perpustakaan pribadi dengan tiga rak dan pelacak progres membaca." />
+  <title>RakBaca &middot; Perpustakaan Pribadi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a96c43'/%3E%3Cpath d='M8 9h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H8z' fill='%23fff8ec'/%3E%3Cpath d='M24 9h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z' fill='%23f0dfc9'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="css/style.css?v=30" />
+</head>
+<body>
+  <div class="app-loading" id="appLoading" role="status" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <p>Memeriksa sesi…</p>
+  </div>
+
+  <div class="app" id="appShell" hidden>
+    <aside class="sidebar">
+      <button class="brand" id="brandHome" type="button" aria-label="Beranda RakBaca">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z" />
+            <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>RakBaca</strong>
+          <small>Perpustakaan pribadi</small>
+        </span>
+      </button>
+
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <button class="nav-item is-active" type="button" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10.5 12 4l8 6.5" />
+            <path d="M6 9.5V20h12V9.5" />
+            <path d="M10 20v-5h4v5" />
+          </svg>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 4h4v16H5z" />
+            <path d="M11 4h4v16h-4z" />
+            <path d="m17 5 3 .8-3.2 14-3-.8z" />
+          </svg>
+          <span>Perpustakaan Saya</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="statistik">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+          </svg>
+          <span>Statistik</span>
+        </button>
+        <div class="nav-group" id="categoryGroup">
+          <button class="nav-item nav-toggle" type="button" id="categoryToggle" aria-expanded="false" aria-controls="categorySubmenu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+            <span>Kategori</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="submenu" id="categorySubmenu" hidden>
+            <button class="submenu-item" type="button" data-kategori="FIKSI">Fiksi</button>
+            <button class="submenu-item" type="button" data-kategori="NON_FIKSI">Non-Fiksi</button>
+            <button class="submenu-item" type="button" data-kategori="ILMIAH">Ilmiah</button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <section class="continue-card" id="continueCard" aria-label="Lanjut membaca" hidden></section>
+
+        <div class="profile">
+          <span class="avatar" id="profileAvatar" aria-hidden="true">R</span>
+          <span class="profile-text">
+            <strong id="profileName">Pembaca</strong>
+            <span id="profileEmail">Pengguna #1</span>
+          </span>
+        </div>
+
+        <div class="auth-actions">
+          <button class="btn btn-ghost btn-small" type="button" id="logoutBtn">Keluar</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="welcome">
+          <h1 id="pageTitle">Perpustakaan Saya</h1>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="search" id="librarySearch" role="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="m16 16 4 4" />
+            </svg>
+            <input id="searchInput" type="search" placeholder="Cari di Perpustakaan Saya" autocomplete="off" aria-label="Cari di Perpustakaan Saya" />
+            <button class="search-clear" id="clearSearch" type="button" aria-label="Hapus pencarian" hidden>&times;</button>
+          </div>
+
+          <button class="btn btn-primary" id="openAdd" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Tambah Buku</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="toolbar" id="toolbar">
+        <div class="tabs" role="tablist" aria-label="Tampilan perpustakaan">
+          <button class="tab is-active" id="tabShelves" type="button" role="tab" aria-selected="true" data-tab="shelves">Rak</button>
+          <button class="tab" id="tabAll" type="button" role="tab" aria-selected="false" data-tab="all">Semua Buku</button>
+        </div>
+        <button class="btn btn-ghost" id="refreshBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 0-2.3 5.7" />
+            <path d="M20 5v6h-6" />
+          </svg>
+          <span>Muat ulang</span>
+        </button>
+      </div>
+
+      <div class="error-banner" id="errorBanner" role="alert" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 8v5M12 16h.01" />
+        </svg>
+        <span id="errorBannerText"></span>
+        <button type="button" id="dismissError" aria-label="Tutup pesan">&times;</button>
+      </div>
+
+      <section class="view" id="shelvesView" aria-live="polite"></section>
+      <section class="view" id="allBooksView" hidden></section>
+      <section class="view" id="fullShelfView" hidden></section>
+      <section class="view" id="searchView" hidden></section>
+      <section class="view" id="homeView" hidden></section>
+      <section class="view" id="statistikView" hidden></section>
+      <section class="view" id="categoryView" hidden></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="addModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow">Koleksi baru</p>
+          <h2 id="addTitle">Tambah Buku</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="addModal" aria-label="Tutup">&times;</button>
+      </header>
+
+      <form class="modal-panel" id="newBookForm" novalidate>
+        <div class="field-grid">
+          <div class="field field-wide">
+            <label for="bookJudul">Judul buku <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="bookJudul" name="judul" type="text" placeholder="Contoh: Bumi Manusia" required />
+          </div>
+          <div class="field">
+            <label for="bookPenulis">Penulis <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="bookPenulis" name="penulis" type="text" placeholder="Nama penulis" required />
+          </div>
+          <div class="field">
+            <label for="bookIsbn">ISBN</label>
+            <input id="bookIsbn" name="isbn" type="text" placeholder="978-602-..." />
+          </div>
+          <div class="field">
+            <label for="bookKategori">Kategori <span class="required-mark" aria-hidden="true">*</span></label>
+            <select id="bookKategori" name="kategori" required>
+              <option value="">Pilih kategori</option>
+              <option value="FIKSI">Fiksi</option>
+              <option value="NON_FIKSI">Non-Fiksi</option>
+              <option value="ILMIAH">Ilmiah</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bookHalaman">Total halaman <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="bookHalaman" name="totalHalaman" type="number" min="1" step="1" placeholder="320" required />
+          </div>
+          <div class="field">
+            <label for="bookSampul">URL sampul</label>
+            <input id="bookSampul" name="urlSampul" type="url" placeholder="https://..." />
+          </div>
+          <div class="field field-wide">
+            <label for="newBookShelf">Setelah disimpan</label>
+            <select id="newBookShelf">
+              <option value="tambah" selected>Tambahkan ke perpustakaan saya</option>
+              <option value="">Simpan ke katalog saja</option>
+            </select>
+          </div>
+        </div>
+        <p class="form-message" id="newBookMessage" hidden></p>
+        <footer class="modal-actions">
+          <button class="btn btn-ghost" type="button" data-close-modal="addModal">Batal</button>
+          <button class="btn btn-primary" type="submit">Simpan Buku</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="manageModal" hidden>
+    <div class="modal modal-narrow" role="dialog" aria-modal="true" aria-labelledby="manageTitle">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow">Kelola buku</p>
+          <h2 id="manageTitle">Detail Buku</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="manageModal" aria-label="Tutup">&times;</button>
+      </header>
+
+      <div class="manage-summary" id="manageSummary"></div>
+
+      <section class="rating-block" id="ratingBlock" aria-label="Rating buku" hidden>
+        <div class="rating-head">
+          <span class="block-label">Rating buku</span>
+          <span class="rating-value" id="manageRatingValue">Belum dinilai</span>
+        </div>
+        <div class="rating-controls">
+          <div class="rating-picker" id="ratingPicker" role="group" aria-label="Pilih rating 1 sampai 5 bintang"></div>
+          <button class="link-btn rating-clear" type="button" id="clearRatingBtn" hidden>Hapus rating</button>
+        </div>
+        <p class="manage-hint">Pilih 1&ndash;5 bintang, lalu tekan Perbarui untuk menyimpan.</p>
+      </section>
+
+      <form id="progressForm" class="manage-block" novalidate>
+        <label class="block-label" for="managePages" id="managePagesLabel">Halaman dibaca</label>
+        <div class="inline-row">
+          <button type="button" class="page-step-btn" id="managePagesMinus" aria-label="Kurangi halaman">&minus;</button>
+          <input id="managePages" type="number" min="0" step="1" inputmode="numeric" aria-label="Jumlah halaman yang dibaca pada tanggal terpilih" />
+          <button type="button" class="page-step-btn" id="managePagesPlus" aria-label="Tambah halaman">+</button>
+          <span class="page-total" id="managePageTotal">/ 0 halaman</span>
+        </div>
+        <p class="manage-hint" id="managePagesHint"></p>
+
+        <div class="field">
+          <label for="manageTanggalBaca"><span id="manageTanggalBacaLabelText">Tanggal baca</span> <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="manageTanggalBaca" type="date" />
+        </div>
+        <p class="manage-hint" id="manageTanggalBacaHint">Jumlah halaman pada tanggal terpilih dimuat otomatis ke kolom halaman.</p>
+
+        <div class="field-grid manage-date-grid">
+          <div class="field">
+            <label for="manageTanggalMulai">Tanggal mulai baca <span class="required-mark" id="manageTanggalMulaiMark" hidden>*</span></label>
+            <input id="manageTanggalMulai" type="date" />
+          </div>
+          <div class="field">
+            <label for="manageTanggalSelesai">Tanggal selesai baca <span class="required-mark" id="manageTanggalSelesaiMark" hidden>*</span></label>
+            <input id="manageTanggalSelesai" type="date" />
+          </div>
+        </div>
+        <p class="manage-hint" id="manageDateHint"></p>
+      </form>
+
+      <p class="form-message" id="manageMessage" hidden></p>
+
+      <footer class="modal-actions modal-actions-split">
+        <div class="modal-actions-group">
+          <button class="btn btn-danger" type="button" id="deleteBookBtn">Hapus</button>
+          <button class="btn btn-ghost" type="button" data-close-modal="manageModal">Tutup</button>
+        </div>
+        <button class="btn btn-primary" type="submit" form="progressForm" id="progressSubmitBtn">Perbarui</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal" hidden>
+    <div class="modal modal-narrow" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow">Detail buku</p>
+          <h2 id="detailTitle">Detail Buku</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="detailModal" aria-label="Tutup">&times;</button>
+      </header>
+
+      <div class="manage-summary" id="detailSummary"></div>
+
+      <footer class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close-modal="detailModal">Tutup</button>
+        <button class="btn btn-primary" type="button" id="detailAddBtn">Tambahkan Buku</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal modal-narrow" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow">Konfirmasi</p>
+          <h2 id="confirmTitle">Hapus buku</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="confirmModal" aria-label="Tutup">&times;</button>
+      </header>
+
+      <p class="confirm-text" id="confirmMessage"></p>
+
+      <footer class="modal-actions">
+        <button class="btn btn-ghost" type="button" id="confirmCancelBtn">Batal</button>
+        <button class="btn btn-danger" type="button" id="confirmOkBtn">Hapus</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/app.js?v=41"></script>
+</body>
+</html>
